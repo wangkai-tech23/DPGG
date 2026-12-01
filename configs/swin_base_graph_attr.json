@@ -1,0 +1,78 @@
+{
+    "backbone":{
+        "network": "swin_base",
+        "position_embedding": "sine",
+        "Frozen_BatchNorm2d": false
+    },
+    "optimizer":{
+        "batch_size": 32,
+        "accumulation_steps": 1,
+        "lr_backbone": 7.5e-5,
+        "lr": 1.5e-4,
+        "epochs": 180,
+        "warmup": true,
+        "warmup_epochs": 15,
+        "lr_milestones": [50, 90, 120],
+        "scheduler": "cosine",
+        "start_epoch": 0,
+        "weight_decay": 1e-4,
+        "clip_max_norm": 0.1
+    },
+    "transformer":{
+        "SOS_token_id": 0,
+        "EOS_token_id": 6,
+        "PAD_token_id": 7,
+        "smooth": 4,
+        "dynamic_scale": "type3",
+        "max_position_embeddings": 6,
+        "vocab_size": 8,
+        "layer_norm_eps": 1e-12,
+        "dropout": 0.1,
+        "hidden_dim": 256,
+        "enc_layers": 2,
+        "dec_layers": 2,
+        "dim_feedforward": 512,
+        "nheads": 4,
+        "pre_norm": true
+    },
+    "dataset":{
+        "imgsize": 256
+    },
+    "dual_branch":{
+        "use_swin_backbone": true,
+        "use_bayar_branch": true,
+        "artifact_extractor": "npr",
+        "use_graph_branch": true,
+        "use_msca": true,
+        "use_reverse_prediction": true,
+        "use_smcl": true,
+        "smcl_temperature": 0.07,
+        "smcl_weight": 0.01,
+        "use_hidden_smcl": true,
+        "use_position_aware_smcl": false,
+        "use_cover_focal_loss": false,
+        "cover_loss_alpha": 0.0,
+        "cover_focal_gamma": 0.0,
+        "cover_k_weight_beta": 0.0,
+        "use_multiscale_graph": true,
+        "mask_dir": "./data/facial_attributes/masks",
+        "n_per_part": 3,
+        "m_context": 4,
+        "k_neighbors": 5,
+        "graph_enc_layers": 2,
+        "graph_enc_heads": 8,
+        "use_part_cls": false,
+        "part_cls_weight": 0.1,
+        "graph_first_decoding": true
+    },
+    "swin":{
+        "patch_size": 4,
+        "embed_dim": 96,
+        "depths": [2, 2, 6, 2],
+        "num_heads": [3, 6, 12, 24],
+        "window_size": 8,
+        "mlp_ratio": 4.0,
+        "drop_path_rate": 0.2,
+        "pretrained": "./pretrained/swin_tiny_patch4_window7_224.pth"
+    }
+}

@@ -1,0 +1,41 @@
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+
+# Outputs (generated at runtime)
+results/
+outputs/
+logs/
+*.log
+
+# Pretrained weights (large files, download separately)
+pretrained/*.pth
+pretrained/*.pt
+pretrained/*.bin
+!pretrained/.gitkeep
+
+# Dataset (downloaded separately)
+data/
+
+# Generated visualizations
+mask_vis/
+mask_vis_attr/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Conda env
+.env/
